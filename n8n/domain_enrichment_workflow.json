@@ -1,0 +1,58 @@
+{
+  "name": "B2B Lead Domain, SSL & Tech Stack Enrichment (RapidAPI)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            { "name": "domain", "value": "shopify.com" }
+          ]
+        }
+      },
+      "id": "set-domain",
+      "name": "Set Target Domain",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://domain-email-ssl-and-tech-stack-intelligence.p.rapidapi.com/v1/domain-intel",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "domain", "value": "={{ $json.domain }}" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "YOUR_RAPIDAPI_KEY_HERE" },
+            { "name": "X-RapidAPI-Host", "value": "domain-email-ssl-and-tech-stack-intelligence.p.rapidapi.com" }
+          ]
+        }
+      },
+      "id": "http-enrich",
+      "name": "Enrich Domain via RapidAPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 300]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [[{ "node": "Set Target Domain", "type": "main", "index": 0 }]]
+    },
+    "Set Target Domain": {
+      "main": [[{ "node": "Enrich Domain via RapidAPI", "type": "main", "index": 0 }]]
+    }
+  }
+}

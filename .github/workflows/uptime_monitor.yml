@@ -1,0 +1,37 @@
+name: RapidAPI Backends Uptime Monitor
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check API #1 and API #2 Health & Latency
+        run: |
+          python3 - << 'EOF'
+          import time, urllib.request, sys
+
+          endpoints = [
+              ("API #1 (US Gov & B2B Funding)", "https://us-gov-b2b-api.vercel.app/health"),
+              ("API #2 (Domain, Email, SSL & Tech)", "https://domain-tech-intel-api.vercel.app/health"),
+              ("API #3 (Domain Security & DMARC Grader)", "https://domain-security-grader-api.vercel.app/health"),
+          ]
+          failed = False
+          for name, url in endpoints:
+              t0 = time.time()
+              try:
+                  with urllib.request.urlopen(url, timeout=15) as r:
+                      ms = int((time.time() - t0) * 1000)
+                      body = r.read().decode("utf-8")
+                      print(f"OK   {name}: HTTP {r.status} ({ms}ms) -> {body}")
+                      if r.status != 200 or ms > 8000:
+                          failed = True
+              except Exception as exc:
+                  print(f"FAIL {name}: {exc}")
+                  failed = True
+          if failed:
+              sys.exit(1)
+          EOF
