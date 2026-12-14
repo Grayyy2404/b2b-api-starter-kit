@@ -18,6 +18,8 @@ jobs:
               ("API #1 (US Gov & B2B Funding)", "https://us-gov-b2b-api.vercel.app/health"),
               ("API #2 (Domain, Email, SSL & Tech)", "https://domain-tech-intel-api.vercel.app/health"),
               ("API #3 (Domain Security & DMARC Grader)", "https://domain-security-grader-api.vercel.app/health"),
+              ("API #4 (Macro Calendar & FX/Crypto)", "https://macro-calendar-fx-crypto-api.vercel.app/health"),
+              ("API #5 (URL Metadata & OpenGraph)", "https://url-metadata-opengraph-api.vercel.app/health"),
           ]
           failed = False
           for name, url in endpoints:

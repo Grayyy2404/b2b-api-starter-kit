@@ -8,6 +8,10 @@ Production-ready starter templates, copy-paste scripts, and an importable **n8n*
    - **Live RapidAPI Hub & Free Tier:** https://rapidapi.com/GrahamTemofeh/api/domain-email-ssl-and-tech-stack-intelligence
 3. **Domain Email Security, Headers & Compliance Grader API** — Instant `0–100` B2B security audit: SPF/DMARC/DKIM anti-spoofing risk, HTTP security headers (`HSTS`, `CSP`, `X-Frame-Options`, `Set-Cookie`), TLS/SSL expiry, RFC 9116 `security.txt`, and privacy/legal compliance signals.
    - **Live RapidAPI Hub & Free Tier:** https://rapidapi.com/GrahamTemofeh/api/domain-email-security-headers-and-compliance-grader
+4. **Macro Economic Calendar, Yields & Live FX/Crypto Rates API** — Live High-Impact Tier-1 economic calendar (`CPI`, `NFP`, `FOMC`, `PPI` with `Forecast` & `Previous`), US Treasury Yields (`13W/5Y/10Y/30Y`) & `DXY`, major FX cross rates, and live `BTC/ETH/SOL` perpetual funding rates.
+   - **Live RapidAPI Hub & Free Tier:** https://rapidapi.com/GrahamTemofeh/api/macro-economic-calendar-yields-and-live-fx-crypto-rates
+5. **URL Metadata, OpenGraph, JSON-LD & RSS Extractor API** — Fast, SSRF-safe link preview & metadata extractor (`OpenGraph`, `Twitter Cards`, `JSON-LD` schema, canonical URL, favicon, RSS/Atom feed discovery, word count & reading time).
+   - **Live RapidAPI Hub & Free Tier:** https://rapidapi.com/GrahamTemofeh/api/url-metadata-opengraph-json-ld-and-rss-extractor
 
 ---
 
